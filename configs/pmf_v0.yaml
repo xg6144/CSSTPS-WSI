@@ -1,0 +1,88 @@
+# Research design v0.1. This config is not a claim of trained performance.
+model:
+  low_dim: 768
+  high_dim: 768
+  hidden_dim: 256
+  num_latents: 64
+  num_heads: 8
+  context_layers: 2
+  query_layers: 2
+  fourier_bands: 6
+  dropout: 0.0
+  query_chunk_size: 512
+  log_variance_min: -6.0
+  log_variance_max: 3.0
+  use_coordinates: true
+  use_local_low_context: true
+
+data:
+  development_source: data/manifests/camelyon16_development.csv
+  locked_test_source: data/manifests/camelyon16_test.csv
+  train_manifest: data/splits/camelyon16_v1/train.csv  # Slide split; patient IDs unavailable.
+  validation_manifest: data/splits/camelyon16_v1/validation.csv
+  calibration_manifest: null  # Required only for a later risk-control study.
+  low_mpp: 2.0
+  high_mpp: 0.5
+  extract_tile_pixels: 256
+  encoder_input_pixels: 224
+  preserve_entire_field_of_view_when_resizing: true
+  coordinate_columns: [x_aspect_normalized, y_aspect_normalized, log2_mpp_over_0p5, log2_fov_x_over_128um, log2_fov_y_over_128um]
+  unknown_mask_label: -1
+  use_test_for_self_supervision: false
+
+feature_encoder:
+  name: CTransPath
+  frozen: true
+  weights: weights/ctranspath/ctranspath.pth
+  training_statistics: data/splits/camelyon16_v1/feature_statistics.npz  # Created from train only when ready.
+  low_and_high_caches_are_separate: true
+  full_high_cache_is_training_target_or_reference_only: true
+
+observation:
+  budget_fractions: [0.0, 0.05, 0.10, 0.20, 1.0]
+  initial_policy: random
+  random_seed: 42
+  budget_unit: unique_encoded_20x_tissue_tiles
+  rounding: floor
+  prohibit_repeated_encoding: true
+  field_values_are_predictions_not_independent_observations: true
+  calibrated_lesion_risk_guarantee: false
+
+training_design:
+  optimizer: AdamW
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  warmup_epochs: 5
+  seeds: [42, 123, 2026]
+  batch_slides: 1
+  accumulate_grad_batches: 4
+  mixed_precision: bf16
+  target_queries_per_slide: 512
+  query_sampling: mixed_scattered_and_contiguous_block
+  pretrain:
+    max_epochs: 50
+    feature_nll_weight: 1.0
+    slide_bce_weight: 0.0
+    mask_fraction: 0.0
+  finetune:
+    max_epochs: 50
+    feature_nll_weight: 0.1
+    slide_bce_weight: 1.0
+    patch_bce_weight: 0.0
+    mask_fraction: 0.0
+  fine_segmentation_extension:
+    enabled: false
+    mask_fraction: 0.10
+    observed_encoder_pyramid_channels: [192, 384, 768]
+    decoder_width: 64
+    output_pixels: 256
+    observed_pixels_only: true
+
+evaluation_design:
+  primary: [unobserved_tumor_tile_auprc, slide_auroc, lesion_froc]
+  secondary: [feature_nll, tumor_feature_mse, normal_feature_mse, uncertainty_error_ranking]
+  efficiency: [unique_high_tiles, total_encoded_high_tiles, raw_wsi_to_output_seconds, peak_vram]
+  report_original_and_predicted_regions_separately: true
+  select_hyperparameters_using_test: false
+  report_calibration_annotations_separately: true
