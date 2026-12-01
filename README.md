@@ -1,12 +1,12 @@
 # Cross-Scale Spatial-Token Predictive Sampling for Budget-Constrained Micrometastasis Detection in Whole-Slide Images
 
-Official implementation for **"Cross-Scale Spatial-Token Predictive Sampling for Budget-Constrained Micrometastasis Detection in Whole-Slide Images"** (submitted to *Computerized Medical Imaging and Graphics*).
+Official implementation for **"Cross-Scale Spatial-Token Predictive Sampling for Budget-Constrained Micrometastasis Detection in Whole-Slide Images"** (submitted to *Biomedical Signal Processing and Control*).
 
-**Authors:** Dongbeen Jeon$^a$, Youngrok Kim$^a$, Jaehyung Choi$^b$, Minji Jeong$^a$, Joonhyung Im$^a$, Kyoungyee Kim$^{c,*}$, Heecheol Kim$^{c,*}$  
+**Authors:** Dongbeen Jeon$^a$, Youngrok Kim$^a$, Jaehyung Choi$^b$, Minji Jeong$^a$, Joonhyung Im$^a$, Kyoungyee Kim$^c$, Hee-Cheol Kim$^{c,*}$  
 $^a$ Department of Computer Engineering, Inje University, Gimhae 50834, South Korea  
 $^b$ Department of AI Convergence Robotics, Inje University, Gimhae 50834, South Korea  
 $^c$ Department of AI \& Software, Inje University, Gimhae 50834, South Korea  
-$^*$ Corresponding authors (`kimky@inje.ac.kr`, `heeki@inje.ac.kr`)
+$^*$ Corresponding author (`heeki@inje.ac.kr`)
 
 ---
 
