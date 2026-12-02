@@ -37,12 +37,14 @@ Our framework introduces:
 | Sealed CAMELYON16 Micro+Neg (69) | CTransPath | 0.4179 | **0.5604** | **+0.1425** [+0.057, +0.270] |
 | Sealed CAMELYON16 Micro+Neg (69) | Phikon-v2 | 0.2923 | **0.5894** | **+0.2971** [+0.198, +0.422] |
 
-### Unified BF16 Post Hoc Pathway (Full-Scan Reference, 0%-Morton Controls, & 71-Mask Transfer)
+### Unified BF16 Post Hoc Pathway (ABMIL Baseline, Full-Scan Reference, 0%-Morton Controls, & Hardware Runtime)
 
-- **Pure Top-$k$ (0% Morton) Fair Control**: ST-PMF outperforms `Direct 5x (0%)` by **+0.113** (CTransPath) / **+0.298** (Phikon-v2) on CAMELYON17 All-110 and **+0.096** / **+0.188** on Official Test-129 (all 95% CIs $>0$).
-- **100% Full-Scan Reference (5-mask verifier)**: At 2% budget, ST-PMF is not significantly different from 100% Full Scan on CAMELYON17 (`0.545` vs. `0.503` CT; `0.676` vs. `0.679` Ph) and retains **91.6%** (CT) and **77.4%** (Ph) on Official Test-129 (rising to **102.8%** and **89.7%** at 5%).
-- **71-Mask Verifier Upgrade**: Frozen ST-PMF still outperforms `Full-Mask Direct 5x` by **+0.128** to **+0.298** across both datasets and backbones (all 95% CIs $>0$).
-- **Matched 8-Worker H100 Runtime (30 tissue-stratified WSIs)**: Full Scan `11.55–12.60 s/WSI` vs. Ours `3.52–4.80 s/WSI` at 1%–2% budget (median per-slide speedup **2.6–3.9×**).
+- **Pure Top-$k$ (0% Morton) & Learned $5\times$ ABMIL Controls**: At 2% budget under 0% Morton, ST-PMF outperforms `Direct 5x (0%)` by **+0.113** (CTransPath) / **+0.298** (Phikon-v2) on CAMELYON17 All-110 and **+0.096** / **+0.188** on Official Test-129, and surpasses a learned weakly supervised `ABMIL 5x Attn` baseline by **+0.276/+0.550** on CAMELYON17 and **+0.231/+0.324** on Official Test-129 (all 95% CIs $>0$), driven by nearly doubling lesion reach (`46.6% → 85.5%` CT; `44.3% → 80.2%` Ph).
+- **Single-Pass `Static cap=2` vs. Iterative `Probe-then-Confirm`**: Single-pass `ST-PMF + Static cap=2` matches `Probe-then-Confirm` on pure micrometastasis cohorts and surpasses it on mixed macro+micro Official Test-129 (`0.510` / `0.580` at 0% Morton, retaining **101.7%** / **93.1%** of 5-mask 100% Full Scan).
+- **100% Full-Scan Reference & 71-Mask Verifier Upgrade**: At 2% budget, `Probe-then-Confirm` is statistically indistinguishable from 5-mask 100% Full Scan on CAMELYON17 (`0.545` vs. `0.503` CT; `0.676` vs. `0.679` Ph) and retains **91.6%/77.4%** (5-mask) and **98.4%/74.9%** (71-mask) on Official Test-129, while still beating `71-Mask Direct 5x` by **+0.128 to +0.298** across both datasets and backbones.
+- **Measured End-to-End GPU & CPU Runtime**:
+  - **Matched 8-Worker H100 GPU (30 stratified WSIs)**: Full Scan `11.55–12.60 s/WSI` vs. ST-PMF at 1%–2% `3.52–5.53 s/WSI` (ratio of medians **2.1–3.5×**, median per-slide speedup **2.3–3.9×**); single-pass `Static cap=2` stays **1.49–1.55× faster** than Full Scan even at 10% (`7.73–8.14 s`).
+  - **16-Thread CPU Workstation, No GPU (10 stratified WSIs, CTransPath)**: Full Scan median `245.6 s/WSI` (`[169.8–417.2 s]`) vs. ST-PMF `Static cap=2` `15.4–18.4 s` (**13.4–16.0× faster**) and `Probe-Confirm` `15.7–19.1 s` (**12.8–15.6× faster**).
 
 Audited summary CSVs and the SHA-256 test lock manifest are included under [`manifests/`](manifests/).
 
@@ -71,7 +73,9 @@ Audited summary CSVs and the SHA-256 test lock manifest are included under [`man
 │   ├── tmi_v3_dev_ablations.py # 12/12 factorial, 3-seed, Morton sweep, tau, & Oracle ablations
 │   ├── tmi_v3_fullscan_ext_test.py # Unified BF16 100% Full-Scan & 71-mask transfer evaluation
 │   ├── tmi_v4_master_audit.py  # 0%-Morton, Static cap vs. PC, 71-mask CIs, & 5-stage failure audit
-│   └── tmi_v4_runtime_30wsi.py # Matched 8-worker OpenSlide + H100 30-WSI runtime benchmark
+│   ├── tmi_v4_runtime_30wsi.py # Matched 8-worker OpenSlide + H100 30-WSI runtime benchmark
+│   ├── bspc_abmil_baseline.py  # Learned 5x gated ABMIL baseline & reach-vs-threshold decomposition
+│   └── bspc_runtime_audit.py   # Measured H100 Static cap=2 (30 WSIs) & 16-thread CPU (10 WSIs) runtime
 ├── configs/                    # Base YAML configurations
 ├── data/manifests/             # Official CAMELYON16 split manifests (development & sealed test)
 ├── manifests/                  # SHA-256 protocol lock and audited paper summary CSVs
@@ -131,11 +135,13 @@ python3 -m experiments.phase3_baselines
 # 4. Single-shot locked confirmatory evaluation on Official CAMELYON16 Test-129 (FP32)
 python3 -m experiments.phase4_cam16_test
 
-# 5. Complete 12/12 factorial, 3-seed, Full-Scan, 71-mask transfer, & 30-WSI runtime
+# 5. Complete 2x2x3 factorial, 3-seed, Full-Scan, 71-mask transfer, ABMIL, & GPU/CPU runtime
 python3 -m experiments.tmi_v3_dev_ablations
 python3 -m experiments.tmi_v3_fullscan_ext_test
 python3 -m experiments.tmi_v4_master_audit
 python3 -m experiments.tmi_v4_runtime_30wsi
+python3 -m experiments.bspc_abmil_baseline
+python3 -m experiments.bspc_runtime_audit
 ```
 
 ---
