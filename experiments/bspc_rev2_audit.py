@@ -3,30 +3,39 @@
    plus 5x bag-level slide AUROC across CAMELYON17 All-110 and Official CAMELYON16 Test-129.
 2. Single-pass ST-PMF Static cap=2 (40%-Morton and 0%-Morton) under the upgraded 71-Mask Verifier
    (zero retraining transfer) with 10,000-resample paired 95% bootstrap CIs.
+3. Paired 10,000-resample challenge-group cluster bootstrap 95% CIs for ST-PMF Probe-Confirm
+   vs. supervision-matched No-Spatial distillation on CAMELYON17 (FP32 locked pathway).
 
 Outputs audited CSVs to manifests/results/:
   - manifests/results/abmil_signed_inst_audit.csv
   - manifests/results/static_cap2_71mask_audit.csv
+  - manifests/results/cam17_nospatial_parity_ci.csv
 """
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
+from zipfile import ZipFile
 import numpy as np
+import openslide
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from experiments.bspc_abmil_baseline import OUT as BSPC_OUT
+from experiments.cam17_score import evaluation_components
+from experiments.cam17plus_cohort import XMLS, xml_polygons
+from experiments.cam17plus_score import center_labels, rasterize
 from experiments.phase4_cam16_test import load_test_manifest
 from experiments.phikon_train_eval import OUT as PHIKON_DIR
+from experiments.replay_cam17plus_froc import weighted_sensitivity
 from experiments.spatial_pmf_external import CONFIRM_THRESHOLD as CT_CONFIRM, load_external_manifest
 from experiments.tmi_v3_dev_ablations import observe_custom_morton
 from experiments.tmi_v3_fullscan_ext_test import OUT as V3_FS_DIR
 from experiments.tmi_v4_master_audit import eval_cases, obs_diff_and_ci, select_pure_topk_parents
 from experiments.whole_grid_data import ROOT
 from pmf.focus_selection import select_parents
-from pmf.lesion_evaluation import patient_bootstrap
+from pmf.lesion_evaluation import match_lesions, patient_bootstrap, peak_indices
 from pmf.probe_confirm import observe_probe_confirm
 
 MANIFEST_OUT = ROOT / "manifests/results"
@@ -42,6 +51,78 @@ def make_boot_weights(dataset: str, df: pd.DataFrame) -> np.ndarray:
             bw[:, idx] = rng.multinomial(len(idx), np.full(len(idx), 1.0 / len(idx)), size=10000)
         return bw
     return patient_bootstrap(df["challenge_group"].to_numpy(), df["center"].to_numpy(), repetitions=10000)
+
+
+def audit_cam17_nospatial_parity_fp32() -> list[dict]:
+    """Paired 10,000-resample challenge-group cluster bootstrap for ST-PMF PC vs. No-Spatial (FP32)."""
+    df = load_external_manifest().reset_index(drop=True)
+    budgets = (1, 2, 5, 10)
+    configs = [
+        ("ctranspath", ROOT / "runs/experiments/spatial_pmf_external_v1/predictions", "fpsup_no_context_pc2", "fpsup_no_spatial_pc2"),
+        ("phikon_v2", ROOT / "runs/experiments/phikon_external_v1/predictions", "phikon_st_pmf_pc2", "phikon_no_spatial_pc2"),
+    ]
+    rows: list[dict] = []
+    for bb, pred_dir, pol_ours, pol_ns in configs:
+        cases, reaches = {}, {}
+        with ZipFile(XMLS) as xmls:
+            for row in df.itertuples(index=False):
+                with np.load(pred_dir / f"{row.slide_id}.npz", allow_pickle=False) as z:
+                    grid, union, scores = z["grid"], z["union"], z["scores"]
+                    meta = json.loads(z["metadata"].item())
+                    mpp = np.array([meta["mpp_x"], meta["mpp_y"]])
+                    dims = (meta["width"], meta["height"])
+                    xy = np.floor(grid[:, ::-1].astype(np.float64) * 128.0 / mpp) + 64.0 / mpp
+                    if row.stage == "negative":
+                        labels, eligible = np.zeros(len(grid), dtype=np.int32), np.array([], dtype=np.int32)
+                    elif row.xml_member:
+                        truth = rasterize(xml_polygons(xmls.read(row.xml_member)), dims, mpp)
+                        components, eligible = evaluation_components(truth, 8.0, 8.0)
+                        labels = center_labels(components, xy, mpp)
+                    else:
+                        with openslide.OpenSlide(row.mask_path) as mask_s:
+                            level = mask_s.get_best_level_for_downsample(8.0 / np.sqrt(mpp.prod()))
+                            ds = mask_s.level_downsamples[level]
+                            size = tuple(np.ceil(np.array(dims) / ds).astype(int))
+                            native = np.asarray(mask_s.read_region((0, 0), level, size))[:, :, 0] == 2
+                        components, eligible = evaluation_components(native, *(mpp[::-1] * ds))
+                        x_idx = np.floor(xy[:, 0] / ds).astype(np.int64)
+                        y_idx = np.floor(xy[:, 1] / ds).astype(np.int64)
+                        labels = np.zeros(len(grid), dtype=np.int32)
+                        valid = (x_idx >= 0) & (y_idx >= 0) & (x_idx < components.shape[1]) & (y_idx < components.shape[0])
+                        labels[valid] = components[y_idx[valid], x_idx[valid]]
+                    for b in budgets:
+                        for pol in (pol_ours, pol_ns):
+                            ids = z[f"b{b}_{pol}"]
+                            pos = np.searchsorted(union, ids)
+                            sc = scores[pos]
+                            peaks = peak_indices(grid, ids, sc)
+                            cases[row.slide_id, b, pol] = match_lesions(sc[peaks], labels[ids[peaks]], eligible)
+                            reaches[row.slide_id, b, pol] = (sum(int(np.any(labels[ids] == f)) for f in eligible), len(eligible))
+        cohort_groups = [
+            ("cam17_test54", df[df.cohort == "cam17_test54"]),
+            ("cam17_cohort34", df[df.cohort == "cam17_cohort34"]),
+            ("cam17_cohort22", df[df.cohort == "cam17_cohort22"]),
+            ("cam17_all110", df),
+        ]
+        for b in budgets:
+            for cname, group in cohort_groups:
+                group = group.reset_index(drop=True)
+                centers = group.center.to_numpy() if cname in ("cam17_cohort34", "cam17_cohort22") else np.zeros(len(group), dtype=int)
+                draws = patient_bootstrap(group.challenge_group.to_numpy(), centers, repetitions=10000, seed=20261124)
+                w = np.vstack([np.ones(len(group), dtype=np.float32), draws])
+                ours_f = weighted_sensitivity([cases[sid, b, pol_ours] for sid in group.slide_id], w).mean(axis=1)
+                ns_f = weighted_sensitivity([cases[sid, b, pol_ns] for sid in group.slide_id], w).mean(axis=1)
+                diff = ours_f - ns_f
+                lo, hi = np.quantile(diff[1:], [0.025, 0.975])
+                rows.append(dict(
+                    backbone=bb, budget=b, cohort=cname,
+                    ours_froc=float(ours_f[0]), nospatial_froc=float(ns_f[0]),
+                    delta=float(diff[0]), lo95=float(lo), hi95=float(hi),
+                    ours_reach=sum(reaches[sid, b, pol_ours][0] for sid in group.slide_id),
+                    nospatial_reach=sum(reaches[sid, b, pol_ns][0] for sid in group.slide_id),
+                    lesions=sum(reaches[sid, b, pol_ours][1] for sid in group.slide_id),
+                ))
+    return rows
 
 
 def main() -> None:
@@ -126,7 +207,9 @@ def main() -> None:
     MANIFEST_OUT.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(abmil_rows).to_csv(MANIFEST_OUT / "abmil_signed_inst_audit.csv", index=False)
     pd.DataFrame(cap2_71m_rows).to_csv(MANIFEST_OUT / "static_cap2_71mask_audit.csv", index=False)
-    print(f"Saved {len(abmil_rows)} ABMIL rows and {len(cap2_71m_rows)} 71-mask Cap2 rows to {MANIFEST_OUT}")
+    nospatial_rows = audit_cam17_nospatial_parity_fp32()
+    pd.DataFrame(nospatial_rows).to_csv(MANIFEST_OUT / "cam17_nospatial_parity_ci.csv", index=False)
+    print(f"Saved {len(abmil_rows)} ABMIL rows, {len(cap2_71m_rows)} 71-mask Cap2 rows, and {len(nospatial_rows)} No-Spatial parity CI rows to {MANIFEST_OUT}")
 
 
 if __name__ == "__main__":

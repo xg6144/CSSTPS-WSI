@@ -32,6 +32,7 @@ Our framework introduces:
 |---|---|---:|---:|---:|
 | External CAMELYON17 All-110 (131) | CTransPath | 0.3244 | **0.5267** | **+0.2023** [+0.125, +0.302] |
 | External CAMELYON17 All-110 (131) | Phikon-v2 | 0.3651 | **0.6794** | **+0.3142** [+0.220, +0.405] |
+| External CAMELYON17 All-110 vs. No-Spatial | CTransPath / Phikon-v2 | 0.3969 / 0.4720 | **0.5267 / 0.6794** | **+0.1298** [+0.056, +0.217] / **+0.2074** [+0.116, +0.294] |
 | Sealed CAMELYON16 Test-129 (226) | CTransPath | 0.3754 | **0.4639** | **+0.0885** [+0.047, +0.146] |
 | Sealed CAMELYON16 Test-129 (226) | Phikon-v2 | 0.3363 | **0.4794** | **+0.1431** [+0.080, +0.233] |
 | Sealed CAMELYON16 Micro+Neg (69) | CTransPath | 0.4179 | **0.5604** | **+0.1425** [+0.057, +0.270] |
@@ -75,7 +76,7 @@ Audited summary CSVs and the SHA-256 test lock manifest are included under [`man
 │   ├── tmi_v4_master_audit.py  # 0%-Morton, Static cap vs. PC, 71-mask CIs, & 5-stage failure audit
 │   ├── tmi_v4_runtime_30wsi.py # Matched 8-worker OpenSlide + H100 30-WSI runtime benchmark
 │   ├── bspc_abmil_baseline.py  # Learned 5x gated ABMIL baseline & reach-vs-threshold decomposition
-│   ├── bspc_rev2_audit.py      # Signed ABMIL instance logits & 71-mask Static cap=2 transfer audit
+│   ├── bspc_rev2_audit.py      # Signed ABMIL logits, 71-mask Static cap=2, & CAM17 No-Spatial parity CIs
 │   └── bspc_runtime_audit.py   # Measured H100 Static cap=2 (30 WSIs) & 16-thread CPU (10 WSIs) runtime
 ├── configs/                    # Base YAML configurations
 ├── data/manifests/             # Official CAMELYON16 split manifests (development & sealed test)
