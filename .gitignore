@@ -1,0 +1,44 @@
+# Large WSI data, caches, weights, and logs
+data/*
+!data/manifests/
+data/manifests/*
+!data/manifests/camelyon16_development.csv
+!data/manifests/camelyon16_test.csv
+!data/manifests/camelyon16_slides.csv
+!data/manifests/camelyon16_source.json
+
+runs/
+weights/
+docs/
+.venv_wsi/
+vendor/ctranspath/*.tar
+
+# Stray local / template archives
+alternate_tj_latex_template_ap.zip
+photorec.se2
+photorec.ses
+
+# Local nested working repository (not part of this project)
+WSI/
+
+# Python / build / IDE artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+
+# Binary data & model checkpoints
+*.tif
+*.tiff
+*.svs
+*.ndpi
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.h5
+*.hdf5

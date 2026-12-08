@@ -1,0 +1,101 @@
+{
+  "sha": "26c61940312dbb239351eff46fe08c884e9e5c3e",
+  "node_id": "C_kwDOFt3tYNoAKDI2YzYxOTQwMzEyZGJiMjM5MzUxZWZmNDZmZTA4Yzg4NGU5ZTVjM2U",
+  "commit": {
+    "author": {
+      "name": "Xiyue-Wang",
+      "email": "61115068+Xiyue-Wang@users.noreply.github.com",
+      "date": "2025-03-29T16:46:56Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2025-03-29T16:46:56Z"
+    },
+    "message": "Update README.md",
+    "tree": {
+      "sha": "7c81763cd80211f05c67e8df886f9f403b655ba6",
+      "url": "https://api.github.com/repos/Xiyue-Wang/TransPath/git/trees/7c81763cd80211f05c67e8df886f9f403b655ba6"
+    },
+    "url": "https://api.github.com/repos/Xiyue-Wang/TransPath/git/commits/26c61940312dbb239351eff46fe08c884e9e5c3e",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJn6CQACRC1aQ7uu5UhlAAAhw8QAKXRo4w7+/BN0ee89LjTxVPr\n5ThZ37essJsA3seKkSoqYmCjFKYbbQm37rHLX6Dveb6EYc68QT+aTuvgkisFlyT3\nwgw8Ui3vk5sEtOO5uUEfQnirLO161pE21EVCNhIO0lY6jQ4AYIHiIxReErox3Nee\n6eBfiQGOCr2S3zRzqoDsw3PRmiRvDXbftrQWkVvTH/j665Ywumx76hJFiQagSiw1\nQhi8wbmqG5LJyoeorKi69MB35JhN+jrbg8L66G+3XcBNiUq9XBgavUJSlrqo0LLj\nrH7yLcM3gqr3hMZhtMJ3JDFWkrfF7yZqfEZXls2wFZ/JbY+2TH3Le9ZZ16UhJNbD\nzvkgSvoY9b/t4bEUe91Bp7LJbBzvv4D4i5o7SP39iOxjVZOzbfl3yBdC+Y8xTVCy\nTqCptlNrJgHnkU57NfAJ29dJEi4Xj29Ke+En5UeoviPFyUhqynpurRsUSa8HyYM0\n1KD3ZidA+pV/l2rZ942ZjE57+jH4DGx68IJuFqmqp/AlgrcZQtHQDCFymMBPQ8Yp\n5u4pMp4+8ghUI9eUkQ5jlKNuV9VEjzQeP4Q3ZMA5C2S2qdEv6Rf0B2X7D1yOpZEJ\nejaotRl0W0ujfAUosqDfi9ZHMxnE1TFv289vUxIlhTn2NJ4l70VWZpwekp7p1XVx\nBbwuSpKh4nvbcYK7AfR6\n=Sq7t\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 7c81763cd80211f05c67e8df886f9f403b655ba6\nparent 296c697292413ccf36e227b90da259ac5bdf15fd\nauthor Xiyue-Wang <61115068+Xiyue-Wang@users.noreply.github.com> 1743266816 -0700\ncommitter GitHub <noreply@github.com> 1743266816 -0700\n\nUpdate README.md",
+      "verified_at": "2025-03-29T16:51:58Z"
+    }
+  },
+  "url": "https://api.github.com/repos/Xiyue-Wang/TransPath/commits/26c61940312dbb239351eff46fe08c884e9e5c3e",
+  "html_url": "https://github.com/Xiyue-Wang/TransPath/commit/26c61940312dbb239351eff46fe08c884e9e5c3e",
+  "comments_url": "https://api.github.com/repos/Xiyue-Wang/TransPath/commits/26c61940312dbb239351eff46fe08c884e9e5c3e/comments",
+  "author": {
+    "login": "Xiyue-Wang",
+    "id": 61115068,
+    "node_id": "MDQ6VXNlcjYxMTE1MDY4",
+    "avatar_url": "https://avatars.githubusercontent.com/u/61115068?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Xiyue-Wang",
+    "html_url": "https://github.com/Xiyue-Wang",
+    "followers_url": "https://api.github.com/users/Xiyue-Wang/followers",
+    "following_url": "https://api.github.com/users/Xiyue-Wang/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Xiyue-Wang/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Xiyue-Wang/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Xiyue-Wang/subscriptions",
+    "organizations_url": "https://api.github.com/users/Xiyue-Wang/orgs",
+    "repos_url": "https://api.github.com/users/Xiyue-Wang/repos",
+    "events_url": "https://api.github.com/users/Xiyue-Wang/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Xiyue-Wang/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "web-flow",
+    "id": 19864447,
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/web-flow",
+    "html_url": "https://github.com/web-flow",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "296c697292413ccf36e227b90da259ac5bdf15fd",
+      "url": "https://api.github.com/repos/Xiyue-Wang/TransPath/commits/296c697292413ccf36e227b90da259ac5bdf15fd",
+      "html_url": "https://github.com/Xiyue-Wang/TransPath/commit/296c697292413ccf36e227b90da259ac5bdf15fd"
+    }
+  ],
+  "stats": {
+    "total": 5,
+    "additions": 2,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "c434f8e70f00b25890ba0ff6d085f2d896476d82",
+      "filename": "README.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 3,
+      "changes": 5,
+      "blob_url": "https://github.com/Xiyue-Wang/TransPath/blob/26c61940312dbb239351eff46fe08c884e9e5c3e/README.md",
+      "raw_url": "https://github.com/Xiyue-Wang/TransPath/raw/26c61940312dbb239351eff46fe08c884e9e5c3e/README.md",
+      "contents_url": "https://api.github.com/repos/Xiyue-Wang/TransPath/contents/README.md?ref=26c61940312dbb239351eff46fe08c884e9e5c3e",
+      "patch": "@@ -5,16 +5,15 @@ The new better and stronger pre-trained transformers models [(**CTransPath**)](h\n \r\n [Journal Link](https://www.sciencedirect.com/science/article/abs/pii/S1361841522002043)\r\n \r\n-## Will update： CTransPath v2 coming soon (contains pre-training with over 100,000 WSIs) (Under Review).\r\n-It will be at least 5% better than **CtransPath**.\r\n+\r\n \r\n #### Hardware\r\n \r\n * 128GB of RAM\r\n * 32*Nvidia V100 32G GPUs\r\n \r\n ### Preparations\r\n-1.Download all [TCGA](https://portal.gdc.cancer.gov/projects?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22projects.program.name%22%2C%22value%22%3A%5B%22TCGA%22%5D%7D%7D%5D%7D) WSIs.\r\n+1.Download all [TCGA](https://portal.gdc.cancer.gov/analysis_page?app=Downloads) WSIs.\r\n \r\n 2.Download all [PAIP](http://wisepaip.org/paip) WSI\r\n \r"
+    }
+  ]
+}

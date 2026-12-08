@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/mahmoodlab/CLAM",
+  "commit": "53e2409d4a8189c682c173382964a85f114f923c",
+  "source_path": "models/model_clam.py",
+  "sha256": "49bf637e4dc0f952d98cc2ebab0b48032653755cdf774eebca00469821a4c24e",
+  "license_file": "LICENSE.md"
+}

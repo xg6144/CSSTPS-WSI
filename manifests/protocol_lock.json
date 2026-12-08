@@ -1,0 +1,11 @@
+{
+  "data/manifests/camelyon16_test.csv": "bf06798189d51ecc5c5ea635cee082cfe7bcb66743065545be40a0278dbd2726",
+  "weights/ctranspath/ctranspath.pth": "7c998680060c8743551a412583fac689db43cec07053b72dfec6dcd810113539",
+  "runs/experiments/pmf_focus_rank_v1/rankers.pt": "bb4f04c7de1d7228a6f328b2856226b3abb2143cf6c774b1998a9bd07d0ea34f",
+  "runs/experiments/spatial_pmf_fpsup_v1/fpsup_no_context.pt": "b2019924e5968102f9a32ba067efd2fa8370dff82876ef232b20c0df91c7c7f9",
+  "runs/experiments/spatial_pmf_fpsup_v1/fpsup_no_spatial.pt": "62d85fef895946b53ddeba2b0c442c8624f9b0976efaff908f34a80132f2aba7",
+  "runs/experiments/phikon_spatial_pmf_v1/rankers.pt": "f18b36958a2763969fcc17bca2d2d1138dc957ab1666f66bf69dcb42cf34736a",
+  "runs/experiments/phikon_spatial_pmf_v1/phikon_st_pmf.pt": "cf1567f5d1481860f10876a208a4243dc793a1f19f0f3987769bda2451deef7e",
+  "runs/experiments/phikon_spatial_pmf_v1/phikon_no_spatial.pt": "b07cb4025a6f0c9ecd70b5a5e33c66eb7dd6a7e918d06159ff56c77b3af250db",
+  "runs/experiments/phikon_spatial_pmf_v1/calibration.json": "481bcdec5b1002b1d1bb7f0b7dadcdab0175a073dfefe58fd6ae6d33a6bc0d39"
+}

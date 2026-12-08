@@ -1,0 +1,18 @@
+{
+  "dataset": "CAMELYON16",
+  "source": "s3://camelyon-dataset/CAMELYON16/",
+  "registry": "https://registry.opendata.aws/camelyon/",
+  "license": "CC0",
+  "prepared_at_utc": "2026-11-15T10:58:12.506993+00:00",
+  "files": 964,
+  "slides": 399,
+  "bytes": 762000041626,
+  "checksum_list_sha256": "5e4a4efe198cd0427d32f000c7f556f52fbf7f8a422d5210a7c1e5a12ab4ce08",
+  "notes": [
+    "Official development/test splits are retained; no training split is inferred from test labels.",
+    "normal_086 was relabelled tumor_111; test_049 is excluded as a duplicate by the distributor.",
+    "20 development tumor slides have incomplete tumor annotations; do not infer background outside their polygons.",
+    "Distributed mask values: 1 normal tissue, 2 tumor; tissue masks may contain automated errors.",
+    "Auxiliary background_tissue/ objects are not included; official masks/ are included."
+  ]
+}
